@@ -1,0 +1,7 @@
+ishvaratech/
+.env
+workspace.db
+credentials/
+credentials/*
+__pycache__/
+*.pyc

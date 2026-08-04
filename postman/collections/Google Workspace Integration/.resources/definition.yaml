@@ -1,0 +1,31 @@
+$kind: collection
+name: Google Workspace Integration
+variables:
+  - key: baseUrl
+    value: 'http://localhost:8000'
+    type: default
+    enabled: true
+  - key: spreadsheet_id
+    value: ''
+    type: default
+    enabled: true
+  - key: document_id
+    value: ''
+    type: default
+    enabled: true
+  - key: upload_file_path
+    value: ''
+    type: default
+    enabled: true
+  - key: oauth_code
+    value: ''
+    type: default
+    enabled: true
+  - key: oauth_state
+    value: ''
+    type: default
+    enabled: true
+  - key: oauth_scope
+    value: ''
+    type: default
+    enabled: true

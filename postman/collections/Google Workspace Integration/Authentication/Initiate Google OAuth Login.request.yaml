@@ -1,0 +1,15 @@
+$kind: http-request
+name: Initiate Google OAuth Login
+method: GET
+url: '{{baseUrl}}/auth/login'
+order: 1000
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test("Status is 200 or 307", function () {
+        pm.expect(pm.response.code).to.be.oneOf([200, 307]);
+      });
+      pm.test("Response time is acceptable", function () {
+        pm.expect(pm.response.responseTime).to.be.below(3000);
+      });

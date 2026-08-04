@@ -1,0 +1,28 @@
+$kind: http-request
+name: Create Spreadsheet
+method: POST
+url: '{{baseUrl}}/sheets/create'
+order: 1000
+headers:
+  - key: Content-Type
+    value: application/json
+body:
+  type: json
+  content: |-
+    {
+      "title": "My New Spreadsheet"
+    }
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test("Status is 201", function () {
+        pm.response.to.have.status(201);
+      });
+      pm.test("Response has spreadsheet_id", function () {
+        var json = pm.response.json();
+        pm.expect(json).to.have.property("spreadsheet_id");
+        pm.expect(json).to.have.property("spreadsheet_url");
+        // Save spreadsheet_id for use in subsequent requests
+        pm.collectionVariables.set("spreadsheet_id", json.spreadsheet_id);
+      });

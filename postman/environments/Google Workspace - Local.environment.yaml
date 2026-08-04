@@ -1,0 +1,19 @@
+name: Google Workspace - Local
+schema: "https://schema.getpostman.com/json/environment/v3/environment.json"
+values:
+  - key: baseUrl
+    value: http://localhost:8000
+    type: default
+    enabled: true
+  - key: spreadsheet_id
+    value: ""
+    type: default
+    enabled: true
+  - key: document_id
+    value: ""
+    type: default
+    enabled: true
+  - key: upload_file_path
+    value: ""
+    type: default
+    enabled: true

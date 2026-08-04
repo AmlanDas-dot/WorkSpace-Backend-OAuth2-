@@ -1,0 +1,28 @@
+$kind: http-request
+name: Create Document
+method: POST
+url: '{{baseUrl}}/docs/create'
+order: 1000
+headers:
+  - key: Content-Type
+    value: application/json
+body:
+  type: json
+  content: |-
+    {
+      "title": "My New Document"
+    }
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test("Status is 201", function () {
+        pm.response.to.have.status(201);
+      });
+      pm.test("Response has document_id", function () {
+        var json = pm.response.json();
+        pm.expect(json).to.have.property("document_id");
+        pm.expect(json).to.have.property("title");
+        // Save document_id for use in subsequent requests
+        pm.collectionVariables.set("document_id", json.document_id);
+      });

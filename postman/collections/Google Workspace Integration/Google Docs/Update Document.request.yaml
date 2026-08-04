@@ -1,0 +1,32 @@
+$kind: http-request
+name: Update Document
+method: PUT
+url: '{{baseUrl}}/docs/update/{{document_id}}'
+order: 2000
+headers:
+  - key: Content-Type
+    value: application/json
+body:
+  type: json
+  content: |-
+    {
+      "requests": [
+        {
+          "insertText": {
+            "location": {"index": 1},
+            "text": "Hello, world!\n"
+          }
+        }
+      ]
+    }
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test("Status is 200", function () {
+        pm.response.to.have.status(200);
+      });
+      pm.test("Response has document_id", function () {
+        var json = pm.response.json();
+        pm.expect(json).to.have.property("document_id");
+      });
